@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         FI - Show Vehicle Status
-// @version      1.2.2
+// @version      1.2.3
 // @description  Shows usage percentage on dispatch
 // @author       DrTraxx
 // @match        https://fracht-imperium.de/game/dispatch.php*
@@ -24,7 +24,7 @@
                 const id = card.id.replace(/\D+/, '');
                 const platePrefix = card.querySelector('.fi-license-plate__prefix').innerText.trim();
                 const plateSerial = card.querySelector('.fi-license-plate__serial').innerText.trim();
-                const percentage = card.querySelector('.condition-percent-chip').innerText.trim();
+                const percentage = card.querySelector('.fleet-card-meter__value').innerText.trim();
                 vehicleDataObject[id] = { platePrefix, plateSerial, percentage };
             }
             return vehicleDataObject;
