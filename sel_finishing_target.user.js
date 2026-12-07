@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         FI - Select Finishing Target
-// @version      1.2.4
+// @version      1.2.5
 // @description  Select Finishing Target as Start - PREMIUM ONLY
 // @author       DrTraxx
 // @match        https://fracht-imperium.de/game/freight-market.php*
@@ -31,7 +31,7 @@
                 return "food_tanker";
             case "Solo Kühler":
             case "Kühler":
-                return "refrigerated_box";
+                return "refrigerated";
             case "Gefahrgut":
                 return "hazmat_tanker";
             case "Kipper":
