@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         FI - Select Finishing Target
-// @version      1.3.0
+// @version      1.3.1
 // @description  Select Finishing Target as Start - PREMIUM ONLY
 // @author       DrTraxx
 // @match        https://fracht-imperium.de/game/freight-market.php*
@@ -67,7 +67,7 @@
 
         if (vehicleBlocked === true) continue;
 
-        const finishPlace = vehicleEndStatus[1].innerText.replace('in', '').trim();
+        const finishPlace = vehicleEndStatus[1].innerText.trim();
 
         let finishDate, finishTime;
 
