@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         FI - Show Vehicle Status
-// @version      1.2.3
+// @version      1.3.0
 // @description  Shows usage percentage on dispatch
 // @author       DrTraxx
 // @match        https://fracht-imperium.de/game/dispatch.php*
@@ -30,15 +30,15 @@
             return vehicleDataObject;
         });
 
-    const dispatchCards = document.querySelectorAll('article.vehicle-overview-card');
+    const dispatchCards = document.querySelectorAll('.fdc-card');
 
     for (const card of dispatchCards) {
-        const id = card.dataset.href.split('vehicle_id=')[1];
+        const id = card.attributes['data-id'].value;
         const vehicleStatus = vehicleCards[id].percentage;
         const numPercentage = +vehicleStatus.replace('%', '').replace(',', '.');
 
         const usageElem = document.createElement('span');
-        usageElem.classList.add('vehicle-overview-plate');
+        usageElem.classList.add('fdc-plate');
         usageElem.title = 'aktueller Fahrzeugverschleiß';
         usageElem.innerText = vehicleStatus;
 
@@ -49,7 +49,7 @@
             usageElem.style.cssText = 'color: red !important';
         }
 
-        card.querySelector('.vehicle-overview-plate').after(usageElem);
+        card.querySelector('.fdc-plate').after(usageElem);
     }
 
     for (const node of document.querySelectorAll('.availability-value')) {

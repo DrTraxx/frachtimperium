@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         FI - Select Finishing Target
-// @version      1.2.5
+// @version      1.3.0
 // @description  Select Finishing Target as Start - PREMIUM ONLY
 // @author       DrTraxx
 // @match        https://fracht-imperium.de/game/freight-market.php*
@@ -20,7 +20,7 @@
         })
         .then(html => {
             const doc = new DOMParser().parseFromString(html, "text/html");
-            return doc.getElementsByClassName('vehicle-overview-card');
+            return doc.getElementsByClassName('fdc-card');
         });
 
     function switchType (type) {
@@ -57,17 +57,17 @@
 
     for (const card of vehicleCards) {
 
-        const licensePlate = card.querySelector('.vehicle-overview-plate').innerText.trim();
-        const vehicleName = card.querySelector('.vehicle-title-name').innerText.trim();
-        const vehicleType = card.querySelector('.vehicle-carrier-chip').innerText.trim();
+        const licensePlate = card.querySelector('.fdc-plate').innerText.trim();
+        const vehicleName = card.querySelector('.fdc-title').innerText.trim();
+        const vehicleType = card.querySelector('.fdc-body').innerText.trim();
         const vehicleDispoStatus = card.querySelector('.badge.danger')?.innerText?.trim();
-        const vehicleEndStatus = card.querySelector('.availability-value')?.innerText?.trim()?.split('\n');
-        const vehicleAutomaticStatus = card.querySelector('.vehicle-automatic-badge') !== null;
+        const vehicleEndStatus = card.querySelector('.fdc-place')?.children;
+        const vehicleBlocked = card.querySelector('.fdc-state').innerText.includes('Gesperrt');
         const insertOption = document.createElement('option');
 
-        if (vehicleDispoStatus === "Fahrzeug gesperrt" || vehicleAutomaticStatus === true || !vehicleEndStatus) continue;
+        if (vehicleBlocked === true) continue;
 
-        const finishPlace = vehicleEndStatus[1].replace('in', '').trim();
+        const finishPlace = vehicleEndStatus[1].innerText.replace('in', '').trim();
 
         let finishDate, finishTime;
 
@@ -77,7 +77,7 @@
             finishDate = now.toLocaleDateString('de-DE', { 'month': '2-digit', 'day': '2-digit', 'year': 'numeric' });
             finishTime = now.toLocaleTimeString('de-DE', { 'hour': '2-digit', 'minute': '2-digit' });
         } else {
-            const splittedEndStatus = vehicleEndStatus[0].split(' ');
+            const splittedEndStatus = vehicleEndStatus[0].innerText.replace('Frei ab', '').trim().split(' ');
             finishDate = splittedEndStatus[0];
             finishTime = splittedEndStatus[1];
         }
