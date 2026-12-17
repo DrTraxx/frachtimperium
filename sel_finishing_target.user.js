@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         FI - Select Finishing Target
-// @version      1.3.1
+// @version      1.4.0
 // @description  Select Finishing Target as Start - PREMIUM ONLY
 // @author       DrTraxx
 // @match        https://fracht-imperium.de/game/freight-market.php*
@@ -60,30 +60,16 @@
         const licensePlate = card.querySelector('.fdc-plate').innerText.trim();
         const vehicleName = card.querySelector('.fdc-title').innerText.trim();
         const vehicleType = card.querySelector('.fdc-body').innerText.trim();
-        const vehicleDispoStatus = card.querySelector('.badge.danger')?.innerText?.trim();
         const vehicleEndStatus = card.querySelector('.fdc-place')?.children;
         const vehicleBlocked = card.querySelector('.fdc-state').innerText.includes('Gesperrt');
         const insertOption = document.createElement('option');
 
         if (vehicleBlocked === true) continue;
 
-        const finishPlace = vehicleEndStatus[1].innerText.trim();
-
-        let finishDate, finishTime;
-
-        if (vehicleDispoStatus === "Frei ab") {
-            const now = new Date();
-
-            finishDate = now.toLocaleDateString('de-DE', { 'month': '2-digit', 'day': '2-digit', 'year': 'numeric' });
-            finishTime = now.toLocaleTimeString('de-DE', { 'hour': '2-digit', 'minute': '2-digit' });
-        } else {
-            const splittedEndStatus = vehicleEndStatus[0].innerText.replace('Frei ab', '').trim().split(' ');
-            finishDate = splittedEndStatus[0];
-            finishTime = splittedEndStatus[1];
-        }
+        const finishPlace = vehicleEndStatus[vehicleEndStatus.length - 1].innerText.trim();
 
         insertOption.value = finishPlace.replace(/\s\w\w$/gm, '');
-        insertOption.innerText = `"${ vehicleName }" - ${ licensePlate } (${ vehicleType }), ${ finishPlace } (${ finishDate }, ${ finishTime } Uhr)`;
+        insertOption.innerText = `"${ vehicleName }" - ${ licensePlate } (${ vehicleType })`;
         insertOption.setAttribute('vehicletype', switchType(vehicleType));
 
         document.getElementById('dt_fi_sel_finish').appendChild(insertOption);
