@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         FI - Show Vehicle Status
-// @version      1.3.0
+// @version      1.4.0
 // @description  Shows usage percentage on dispatch
 // @author       DrTraxx
 // @match        https://fracht-imperium.de/game/dispatch.php*
@@ -36,6 +36,8 @@
         const id = card.attributes['data-id'].value;
         const vehicleStatus = vehicleCards[id].percentage;
         const numPercentage = +vehicleStatus.replace('%', '').replace(',', '.');
+        const plate = card.querySelector('.fdc-plate');
+        const adr = card.querySelector('.fdc-adr');
 
         const usageElem = document.createElement('span');
         usageElem.classList.add('fdc-plate');
@@ -49,14 +51,12 @@
             usageElem.style.cssText = 'color: red !important';
         }
 
-        card.querySelector('.fdc-plate').after(usageElem);
-    }
-
-    for (const node of document.querySelectorAll('.availability-value')) {
-        if (node.textContent.includes('HU-Prüfer')) {
-            node.textContent = 'Fahrzeug/ Anhänger/ Auflieger beim TÜV';
-        } else if (node.textContent.includes('Fahrzeug nicht fahrbereit') || node.textContent.includes('Anhänger nicht einsatzbereit') || node.textContent.includes('Auflieger nicht einsatzbereit')) {
-            node.textContent = 'Werkstatt/ defekt';
+        if (card.querySelector('.fdc-auto')) {
+            card.querySelector('.fdc-auto').style.setProperty('display', 'none');
         }
+
+        if (adr) adr.textContent = adr.innerText.replace('ADR', '☠️');
+        plate.textContent = plate.innerText.replace(/^.../, '');
+        plate.after(usageElem);
     }
 })();
